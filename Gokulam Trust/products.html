@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products & Services - Sri Gokulam Goshala Trust</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8B4513;
+            --secondary: #DAA520;
+            --accent: #228B22;
+            --light: #FFF8DC;
+            --dark: #2F4F4F;
+            --text: #333333;
+            --white: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 5px;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        nav a:not(.nav-donate-btn):hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        nav a:not(.nav-donate-btn)::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:not(.nav-donate-btn):hover::after {
+            width: 80%;
+        }
+
+        /* Donate Button Styles */
+        .nav-donate-btn {
+            background: linear-gradient(135deg, var(--secondary), #ffd700);
+            color: var(--dark) !important;
+            padding: 10px 20px !important;
+            border-radius: 25px;
+            font-weight: 700;
+            margin-left: 15px;
+            box-shadow: 0 4px 15px rgba(218, 165, 32, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-donate-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-donate-btn:hover {
+            background: linear-gradient(135deg, #ffd700, var(--secondary));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(218, 165, 32, 0.4);
+            color: var(--dark) !important;
+            text-decoration: none;
+        }
+
+        .nav-donate-btn:hover::before {
+            left: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--white);
+        }
+
+        /* Active state for current page */
+        nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        nav a.active::after {
+            width: 80%;
+        }
+
+        /* Hero Section */
+        .products-hero {
+            background: linear-gradient(rgba(139, 69, 19, 0.9), rgba(139, 69, 19, 0.8)), url('https://images.unsplash.com/photo-1543944167-56f7f16a7b8a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .products-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .products-hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-content {
+            padding: 25px;
+        }
+
+        .product-category {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .product-title {
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .product-description {
+            color: var(--text);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .product-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .product-features li {
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .product-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #6B3410;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: #ffd700;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Services Section */
+        .services-section {
+            background: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--light);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .service-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--white);
+            font-size: 2rem;
+        }
+
+        .service-title {
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .service-description {
+            color: var(--text);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .service-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .service-features li {
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .service-features li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            background: linear-gradient(135deg, var(--light), #f8f4e8);
+        }
+
+        .benefits-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .benefits-text {
+            font-size: 1.1rem;
+        }
+
+        .benefits-text h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .benefits-list {
+            list-style: none;
+            margin-top: 25px;
+        }
+
+        .benefits-list li {
+            margin-bottom: 15px;
+            padding-left: 35px;
+            position: relative;
+        }
+
+        .benefits-list li i {
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--accent);
+            font-size: 1.2rem;
+            width: 25px;
+        }
+
+        .benefits-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .benefits-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Order Section */
+        .order-section {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: var(--white);
+            text-align: center;
+        }
+
+        .order-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .order-content h2 {
+            margin-bottom: 20px;
+        }
+
+        .order-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .contact-method {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-method i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .contact-method h4 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .contact-method p {
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: var(--light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+                display: none;
+                width: 100%;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .nav-donate-btn {
+                margin-left: 0;
+                margin-top: 10px;
+                width: 80%;
+                text-align: center;
+            }
+
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                right: 20px;
+                top: 20px;
+            }
+
+            .logo {
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .products-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .products-hero p {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-footer {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+
+            .product-actions {
+                justify-content: center;
+            }
+
+            .benefits-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-hero {
+                padding: 80px 0;
+            }
+
+            .products-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .product-card,
+            .service-card {
+                padding: 20px;
+            }
+
+            .contact-methods {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">
+                <img src="./logo.png" alt="Sri Gokulam Goshala Trust Logo" class="logo-img">
+                <h1>Sri Gokulam Goshala Trust</h1>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="aboutus.html">About</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="index.html#gallery">Gallery</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                    <li><a href="index.html#donate" class="nav-donate-btn">Donate Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<style>
+    /* Header Styles */
+    header {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: var(--white);
+        padding: 15px 0;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex-shrink: 0;
+    }
+
+    .logo-img {
+        width: 50px;
+        height: 50px;
+        object-fit: contain;
+        border-radius: 8px;
+        background: var(--white);
+        padding: 5px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease;
+    }
+
+    .logo-img:hover {
+        transform: scale(1.05);
+    }
+
+    .logo h1 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        white-space: nowrap;
+        margin: 0;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+        gap: 20px;
+        align-items: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav a {
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        padding: 8px 12px;
+        border-radius: 5px;
+        position: relative;
+        white-space: nowrap;
+        font-size: 0.95rem;
+    }
+
+    nav a:not(.nav-donate-btn):hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    nav a:not(.nav-donate-btn)::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background-color: var(--secondary);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+    }
+
+    nav a:not(.nav-donate-btn):hover::after {
+        width: 80%;
+    }
+
+    /* Donate Button Styles */
+    .nav-donate-btn {
+        background: linear-gradient(135deg, var(--secondary), #ffd700);
+        color: var(--dark) !important;
+        padding: 10px 20px !important;
+        border-radius: 25px;
+        font-weight: 700;
+        margin-left: 15px;
+        box-shadow: 0 4px 15px rgba(218, 165, 32, 0.3);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .nav-donate-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .nav-donate-btn:hover {
+        background: linear-gradient(135deg, #ffd700, var(--secondary));
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(218, 165, 32, 0.4);
+        color: var(--dark) !important;
+        text-decoration: none;
+    }
+
+    .nav-donate-btn:hover::before {
+        left: 100%;
+    }
+
+    .mobile-menu {
+        display: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--white);
+    }
+
+    /* Active state for current page */
+    nav a.active {
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    nav a.active::after {
+        width: 80%;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 1024px) {
+        .logo h1 {
+            font-size: 1.4rem;
+        }
+        
+        nav a {
+            font-size: 0.9rem;
+            padding: 6px 10px;
+        }
+        
+        .nav-donate-btn {
+            padding: 8px 16px !important;
+            font-size: 0.9rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .header-content {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 100%;
+            justify-content: flex-start;
+            text-align: left;
+            padding-left: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.3rem;
+        }
+
+        nav ul {
+            flex-direction: column;
+            gap: 10px;
+            text-align: center;
+            display: none;
+            width: 100%;
+        }
+
+        nav ul.show {
+            display: flex;
+        }
+
+        .nav-donate-btn {
+            margin-left: 0;
+            margin-top: 10px;
+            width: 80%;
+            text-align: center;
+        }
+
+        .mobile-menu {
+            display: block;
+            position: absolute;
+            right: 20px;
+            top: 20px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        header {
+            padding: 12px 0;
+        }
+        
+        .logo {
+            gap: 10px;
+        }
+        
+        .logo-img {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .logo h1 {
+            font-size: 1.1rem;
+        }
+        
+        nav a {
+            padding: 10px 15px;
+            width: 100%;
+            text-align: center;
+        }
+    }
+
+    /* Fallback if logo image doesn't load */
+    .logo-img:before {
+        content: "🐄";
+        font-size: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
+</style>
+
+<script>
+    // Mobile menu functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navMenu = document.querySelector('nav ul');
+        
+        // Toggle mobile menu
+        mobileMenu.addEventListener('click', function() {
+            navMenu.classList.toggle('show');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    navMenu.classList.remove('show');
+                }
+            });
+        });
+        
+        // Close mobile menu on window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                navMenu.classList.remove('show');
+            }
+        });
+        
+        // Set active state for current page
+        function setActiveNavLink() {
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('nav a');
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                const href = link.getAttribute('href');
+                
+                if (currentPage === 'aboutus.html' && href === 'aboutus.html') {
+                    link.classList.add('active');
+                } else if (currentPage === 'events.html' && href === 'events.html') {
+                    link.classList.add('active');
+                } else if (currentPage === 'products.html' && href === 'products.html') {
+                    link.classList.add('active');
+                } else if (currentPage === 'index.html' && href === 'index.html') {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        // Initialize active state
+        setActiveNavLink();
+    });
+
+    // Handle logo image loading error
+    document.querySelector('.logo-img').addEventListener('error', function() {
+        this.style.background = 'transparent';
+        this.style.boxShadow = 'none';
+        this.style.fontSize = '2rem';
+        this.textContent = '🐄';
+        this.alt = 'Cow Emoji Logo';
+    });
+</script>
+
+    <!-- Hero Section -->
+    <section class="products-hero">
+        <div class="container">
+            <h1>Sacred Products & Divine Services</h1>
+            <p>Experience the purity and blessings of Gau Mata through our authentic, traditionally prepared products and spiritual services</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pure Products from Sacred Cows</h2>
+                <p>Handcrafted with devotion and traditional methods for purity and spiritual benefits</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Pure Ghee -->
+                <div class="product-card">
+                    <div class="product-badge">Premium Quality</div>
+                    <div class="product-image">
+                        <img src="./desi ghee.jpg" alt="Pure Ghee">
+                    </div>
+                    <div class="product-content">
+                        <span class="product-category">Food Products</span>
+                        <h3 class="product-title">PURE COW GHEE</h3>
+                        <p class="product-description">Pure A2 cow ghee made using traditional bilona method. Rich in nutrients, perfect for cooking, and essential for Ayurvedic preparations and rituals.</p>
+                        <ul class="product-features">
+                            <li>Traditional Bilona Method</li>
+                            <li>A2 Milk from Indigenous Cows</li>
+                            <li>Rich Aroma and Golden Color</li>
+                            <li>Ideal for Puja and Cooking</li>
+                        </ul>
+                        <div class="product-footer">
+                            <div class="product-price">₹5,000 per kg</div>
+                            <div class="product-actions">
+                                <a href="https://wa.me/919121212234" class="btn btn-secondary" target="_blank">Order Now</a>
+                                <a href="#" class="btn btn-outline">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cow Dung Products -->
+                <div class="product-card">
+                    <div class="product-badge">Natural</div>
+                    <div class="product-image">
+                        <img src="./cow dung cake.jpg" alt="Cow Dung Products">
+                    </div>
+                    <div class="product-content">
+                        <span class="product-category">Wellness</span>
+                        <h3 class="product-title">COW DUNG CAKE</h3>
+                        <p class="product-description">Natural wellness products including cow dung cakes for havan, organic incense, and natural disinfectants. Harness the purifying properties of Gau Mata.</p>
+                        <ul class="product-features">
+                            <li>Natural Air Purification</li>
+                            <li>Traditional Havan Material</li>
+                            <li>Antibacterial Properties</li>
+                            <li>Eco-Friendly Packaging</li>
+                        </ul>
+                        <div class="product-footer">
+                            <div class="product-price">₹300 per 10 pcs</div>
+                            <div class="product-actions">
+                               <a href="https://wa.me/919121212234" class="btn btn-secondary" target="_blank">Order Now</a>
+                                <a href="#" class="btn btn-outline">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Divine Services & Spiritual Programs</h2>
+                <p>Participate in sacred services and spiritual programs that connect you with Gau Mata</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Gau Seva Program -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3 class="service-title">Gau Seva Program</h3>
+                    <p class="service-description">Adopt or sponsor a sacred cow and participate in their daily care and maintenance. Experience the divine blessings of serving Gau Mata directly.</p>
+                    <ul class="service-features">
+                        <li>Daily Care Participation</li>
+                        <li>Regular Updates on Your Cow</li>
+                        <li>Special Puja Ceremonies</li>
+                        <li>Personalized Blessings</li>
+                    </ul>
+                    <a href="#order" class="btn btn-primary">Join Program</a>
+                </div>
+
+                <!-- Spiritual Ceremonies -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-pray"></i>
+                    </div>
+                    <h3 class="service-title">Spiritual Ceremonies</h3>
+                    <p class="service-description">Participate in special pujas, havan ceremonies, and spiritual rituals performed for the wellbeing of our sacred cows and devotees.</p>
+                    <ul class="service-features">
+                        <li>Daily Cow Aarti</li>
+                        <li>Special Festival Pujas</li>
+                        <li>Havan for Peace & Prosperity</li>
+                        <li>Family Ritual Services</li>
+                    </ul>
+                    <a href="#order" class="btn btn-primary">Book Ceremony</a>
+                </div>
+
+                <!-- Educational Tours -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="service-title">Educational Tours</h3>
+                    <p class="service-description">Guided tours of our Goshala for schools, colleges, and spiritual groups. Learn about cow protection, traditional farming, and spiritual significance.</p>
+                    <ul class="service-features">
+                        <li>Guided Goshala Tour</li>
+                        <li>Cow Care Demonstrations</li>
+                        <li>Traditional Farming Insights</li>
+                        <li>Interactive Sessions</li>
+                    </ul>
+                    <a href="#order" class="btn btn-primary">Schedule Tour</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <div class="benefits-content">
+                <div class="benefits-text">
+                    <h3>Benefits of Our Sacred Products</h3>
+                    <p>Our products are not just commodities but carriers of divine energy and traditional wisdom. Each product is prepared with devotion and following ancient methods to preserve their spiritual and medicinal properties.</p>
+                    
+                    <ul class="benefits-list">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <strong>Spiritual Purification:</strong> All products carry the divine energy of Gau Mata
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <strong>Traditional Preparation:</strong> Made using time-tested Vedic methods
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <strong>Natural & Chemical-Free:</strong> Pure ingredients without artificial additives
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <strong>Support Cow Protection:</strong> Proceeds directly support our Goshala operations
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <strong>Environmental Sustainability:</strong> Eco-friendly production and packaging
+                        </li>
+                    </ul>
+                    
+                    <a href="#order" class="btn btn-secondary" style="margin-top: 20px;">Explore All Benefits</a>
+                </div>
+                
+                <div class="benefits-image">
+                    <img src="https://images.unsplash.com/photo-1596733430284-f7437764b1a9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Benefits of Sacred Products">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section class="order-section" id="order">
+        <div class="container">
+            <div class="order-content">
+                <h2>How to Order Our Sacred Products</h2>
+                <p>Connect with us to purchase our divine products or book our spiritual services. We ensure pure, authentic products delivered with blessings.</p>
+                
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <i class="fab fa-whatsapp"></i>
+                        <h4>WhatsApp Order</h4>
+                        <p>Quick and convenient ordering through WhatsApp</p>
+                        <a href="https://wa.me/919121212234" class="btn btn-secondary" target="_blank">Message Now</a>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <i class="fas fa-phone"></i>
+                        <h4>Phone Order</h4>
+                        <p>Call us for personalized assistance and bulk orders</p>
+                        <a href="tel:+919121212234" class="btn btn-secondary">Call Now</a>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <i class="fas fa-store"></i>
+                        <h4>Visit Goshala</h4>
+                        <p>Experience the divine atmosphere and purchase directly</p>
+                        <a href="index.html#contact" class="btn btn-secondary">Get Directions</a>
+                    </div>
+
+                    <div class="contact-method">
+    <i class="fas fa-hand-holding-heart"></i>
+    <h4>Make a Donation</h4>
+    <p>Support our sacred mission and help protect Gau Mata</p>
+    <a href="index.html#donate" class="btn btn-secondary">Donate Now</a>
+</div>
+                </div>
+                
+                <div style="margin-top: 40px; background: rgba(255,255,255,0.1); padding: 25px; border-radius: 10px;">
+                    <h4>Delivery Information</h4>
+                    <p>We deliver across India with careful packaging to maintain product purity. International shipping available for selected products.</p>
+                    <p><strong>Contact for bulk orders and custom requirements</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Sri Gokulam Goshala Trust</h3>
+                    <p>Providing pure, sacred products from our beloved Gau Mata while supporting cow protection and spiritual traditions.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="events.html">Events & Festivals</a></li>
+                        <li><a href="products.html">Products & Services</a></li>
+                        <li><a href="index.html#donate">Support Our Cause</a></li>
+                        <li><a href="index.html#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Bhagathnagar, Karimnagar</li>
+                        <li><i class="fas fa-phone"></i> +91 9121212234</li>
+                        <li><i class="fab fa-whatsapp"></i> +91 9121212234</li>
+                        <li><i class="fas fa-envelope"></i> products@gokulamgoshala.org</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Sri Gokulam Goshala Trust. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const navMenu = document.querySelector('nav ul');
+            
+            // Toggle mobile menu
+            mobileMenu.addEventListener('click', function() {
+                navMenu.classList.toggle('show');
+            });
+            
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                        navMenu.classList.remove('show');
+                    }
+                });
+            });
+            
+            // Close mobile menu on window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    navMenu.classList.remove('show');
+                }
+            });
+
+            // Smooth scrolling for order buttons
+            document.querySelectorAll('a[href="#order"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelector('#order').scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

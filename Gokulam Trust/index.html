@@ -1,0 +1,2622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Gokulam Goshala Trust</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8B4513;
+            --secondary: #DAA520;
+            --accent: #228B22;
+            --light: #FFF8DC;
+            --dark: #2F4F4F;
+            --text: #333333;
+            --white: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 5px;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        nav a:not(.nav-donate-btn):hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        nav a:not(.nav-donate-btn)::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:not(.nav-donate-btn):hover::after {
+            width: 80%;
+        }
+
+        /* Donate Button Styles */
+        .nav-donate-btn {
+            background: linear-gradient(135deg, var(--secondary), #ffd700);
+            color: var(--dark) !important;
+            padding: 10px 20px !important;
+            border-radius: 25px;
+            font-weight: 700;
+            margin-left: 15px;
+            box-shadow: 0 4px 15px rgba(218, 165, 32, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-donate-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-donate-btn:hover {
+            background: linear-gradient(135deg, #ffd700, var(--secondary));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(218, 165, 32, 0.4);
+            color: var(--dark) !important;
+            text-decoration: none;
+        }
+
+        .nav-donate-btn:hover::before {
+            left: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--white);
+        }
+
+        /* Active state for current page */
+        nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        nav a.active::after {
+            width: 80%;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+                display: none;
+                width: 100%;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .nav-donate-btn {
+                margin-left: 0;
+                margin-top: 10px;
+                width: 80%;
+                text-align: center;
+            }
+
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                right: 20px;
+                top: 20px;
+            }
+
+            .logo {
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 1.4rem;
+            }
+            
+            .logo i {
+                font-size: 2rem;
+            }
+            
+            nav a {
+                padding: 10px 15px;
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(139, 69, 19, 0.753), rgba(139, 69, 19, 0.8)), url('https://images.unsplash.com/photo-1542728928-0017a6b9b5b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgb(0, 0, 0);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* WhatsApp and Call Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+        }
+
+        .call-btn {
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .call-btn:hover {
+            background-color: #6B3410;
+            transform: translateY(-3px);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background-color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-container {
+            position: relative;
+            height: 500px;
+            margin: 40px 0;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-slide:hover img {
+            transform: scale(1.05);
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: var(--white);
+            padding: 30px;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-slide:hover .slide-content {
+            transform: translateY(-10px);
+        }
+
+        .slide-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .gallery-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .gallery-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            opacity: 0.5;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-dot.active {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        .gallery-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.8);
+            color: var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-btn:hover {
+            background-color: var(--white);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .gallery-btn.prev {
+            left: 20px;
+        }
+
+        .gallery-btn.next {
+            right: 20px;
+        }
+
+        .thumbnail-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 60px;
+            border-radius: 5px;
+            overflow: hidden;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .thumbnail:hover, .thumbnail.active {
+            opacity: 1;
+            border-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .about-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .about-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .about-card p {
+            color: var(--text);
+        }
+
+        /* Crisis Section */
+        .crisis {
+            background-color: var(--dark);
+            color: var(--white);
+        }
+
+        .crisis-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .crisis-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .crisis-card:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .crisis-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .crisis-card h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        /* Impact Section */
+        .impact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .impact-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-top: 5px solid var(--accent);
+        }
+
+        .impact-card h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .impact-card ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .impact-card li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .impact-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Donation Section */
+        .donation {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: var(--white);
+        }
+
+        .donation-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .donation-info {
+            text-align: center;
+        }
+
+        .donation-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .donation-info p {
+            margin-bottom: 10px;
+        }
+
+        .qr-code {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .qr-code img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .bank-details {
+            background-color: var(--white);
+            color: var(--text);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .bank-details h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .bank-details table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .bank-details td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .bank-details td:first-child {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            width: 40px;
+        }
+
+        .contact-form {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: var(--light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .gallery-container {
+                height: 400px;
+            }
+            
+            .gallery-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .action-buttons .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 80px 0;
+            }
+
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            .about-card, .crisis-card, .impact-card {
+                padding: 20px;
+            }
+            
+            .gallery-container {
+                height: 300px;
+            }
+            
+            .slide-content {
+                padding: 15px;
+            }
+            
+            .slide-content h3 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">
+                <img src="./logo.png" alt="Sri Gokulam Goshala Trust Logo" class="logo-img">
+                <h1>Sri Gokulam Goshala Trust</h1>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="aboutus.html">About</a></li>
+                    <li><a href="index.html#crisis">Crisis</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="index.html#gallery">Gallery</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                    <li><a href="index.html#donate" class="nav-donate-btn">Donate Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<style>
+    /* Header Styles */
+    header {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: var(--white);
+        padding: 15px 0;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex-shrink: 0;
+    }
+
+    .logo-img {
+        width: 50px;
+        height: 50px;
+        object-fit: contain;
+        border-radius: 8px;
+        background: var(--white);
+        padding: 5px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease;
+    }
+
+    .logo-img:hover {
+        transform: scale(1.05);
+    }
+
+    .logo h1 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        white-space: nowrap;
+        margin: 0;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+        gap: 20px;
+        align-items: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav a {
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        padding: 8px 12px;
+        border-radius: 5px;
+        position: relative;
+        white-space: nowrap;
+        font-size: 0.95rem;
+    }
+
+    nav a:not(.nav-donate-btn):hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    nav a:not(.nav-donate-btn)::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background-color: var(--secondary);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+    }
+
+    nav a:not(.nav-donate-btn):hover::after {
+        width: 80%;
+    }
+
+    /* Donate Button Styles */
+    .nav-donate-btn {
+        background: linear-gradient(135deg, var(--secondary), #ffd700);
+        color: var(--dark) !important;
+        padding: 10px 20px !important;
+        border-radius: 25px;
+        font-weight: 700;
+        margin-left: 15px;
+        box-shadow: 0 4px 15px rgba(218, 165, 32, 0.3);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .nav-donate-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .nav-donate-btn:hover {
+        background: linear-gradient(135deg, #ffd700, var(--secondary));
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(218, 165, 32, 0.4);
+        color: var(--dark) !important;
+        text-decoration: none;
+    }
+
+    .nav-donate-btn:hover::before {
+        left: 100%;
+    }
+
+    .mobile-menu {
+        display: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--white);
+    }
+
+    /* Active state for current page */
+    nav a.active {
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    nav a.active::after {
+        width: 80%;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 1024px) {
+        .logo h1 {
+            font-size: 1.4rem;
+        }
+        
+        nav a {
+            font-size: 0.9rem;
+            padding: 6px 10px;
+        }
+        
+        .nav-donate-btn {
+            padding: 8px 16px !important;
+            font-size: 0.9rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .header-content {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 100%;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .logo h1 {
+            font-size: 1.3rem;
+        }
+
+        nav ul {
+            flex-direction: column;
+            gap: 10px;
+            text-align: center;
+            display: none;
+            width: 100%;
+        }
+
+        nav ul.show {
+            display: flex;
+        }
+
+        .nav-donate-btn {
+            margin-left: 0;
+            margin-top: 10px;
+            width: 80%;
+            text-align: center;
+        }
+
+        .mobile-menu {
+            display: block;
+            position: absolute;
+            right: 20px;
+            top: 20px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        header {
+            padding: 12px 0;
+        }
+        
+        .logo {
+            gap: 10px;
+        }
+        
+        .logo-img {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .logo h1 {
+            font-size: 1.1rem;
+        }
+        
+        nav a {
+            padding: 10px 15px;
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<script>
+    // Mobile menu functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navMenu = document.querySelector('nav ul');
+        
+        // Toggle mobile menu
+        mobileMenu.addEventListener('click', function() {
+            navMenu.classList.toggle('show');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    navMenu.classList.remove('show');
+                }
+            });
+        });
+        
+        // Close mobile menu on window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                navMenu.classList.remove('show');
+            }
+        });
+        
+        // Set active state for current page
+        function setActiveNavLink() {
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('nav a');
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                
+                if (currentPage === 'aboutus.html' && link.getAttribute('href') === 'aboutus.html') {
+                    link.classList.add('active');
+                } else if (currentPage === 'products.html' && link.getAttribute('href') === 'products.html') {
+                    link.classList.add('active');
+                } else if (currentPage === 'index.html' || currentPage === '') {
+                    const hash = window.location.hash;
+                    if (hash && link.getAttribute('href') === `index.html${hash}`) {
+                        link.classList.add('active');
+                    } else if (!hash && link.getAttribute('href') === 'index.html#home') {
+                        link.classList.add('active');
+                    }
+                }
+            });
+        }
+        
+        // Initialize active state
+        setActiveNavLink();
+        
+        // Update active state on hash change
+        window.addEventListener('hashchange', setActiveNavLink);
+    });
+</script>
+
+   <!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text h2">
+                <h2>Help Build Sacred Divine Shelter for 158+ Holy Cows</h2>
+                <p>Every Hindu soul can be part of this eternal divine sacred cause – Protect Gau Mata & Earn Divine Blessings</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="number">158+</span>
+                        <span class="label">Sacred Cows</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">20</span>
+                        <span class="label">Acres Needed</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">500+</span>
+                        <span class="label">Future Capacity</span>
+                    </div>
+                </div>
+                <a href="#donate" class="btn">Start Your Sacred Journey</a>
+            </div>
+            <div class="hero-image">
+                <div class="image-placeholder">
+                    <i class="fas fa-paw"></i>
+                    <img src="./Ganesh.jpg" alt="Sacred Cow at Sri Gokulam Goshala" />
+                    <div class="image-overlay">
+                        <div class="overlay-content">
+                            <i class="fas fa-hands-helping"></i>
+                            <span>Divine Service Since 2015</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Hero Section Styles */
+    .hero {
+        background: linear-gradient(135deg, 
+            rgba(139, 69, 19, 0) 0%, 
+            rgba(139, 69, 19, 0) 50%,
+            rgba(218, 165, 32, 0) 100%),
+            url('./8.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: var(--white);
+        padding: 100px 0 ;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 70% 50%, 
+            rgba(218, 165, 32, 0) 0%, 
+            transparent 50%);
+        z-index: 1;
+    }
+
+    .hero-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-text {
+        max-width: 600px;
+    }
+
+    .hero-text h2 {
+        font-size: 3.2rem;
+        margin-bottom: 25px;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        line-height: 1.2;
+        font-weight: 800;
+        background: linear-gradient(135deg, #ffffff, #fff8dc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .hero-text p {
+        font-size: 1.3rem;
+        margin-bottom: 35px;
+        line-height: 1.6;
+        text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+        opacity: 0.95;
+    }
+
+    .hero-stats {
+        display: flex;
+        gap: 30px;
+        margin-bottom: 40px;
+        padding: 20px 0;
+    }
+
+    .stat {
+        text-align: center;
+        flex: 1;
+    }
+
+    .stat .number {
+        display: block;
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--secondary);
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        margin-bottom: 5px;
+    }
+
+    .stat .label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        opacity: 0.9;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .hero-text .btn {
+        background: linear-gradient(135deg, var(--secondary), #ffd700);
+        color: var(--dark);
+        padding: 16px 40px;
+        font-size: 1.2rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 25px rgba(218, 165, 32, 0.4);
+        position: relative;
+        overflow: hidden;
+        display: inline-block;
+    }
+
+    .hero-text .btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, 
+            transparent, 
+            rgb(255, 255, 255), 
+            transparent);
+        transition: left 0.6s ease;
+    }
+
+    .hero-text .btn:hover {
+        background: linear-gradient(135deg, #ffd700, var(--secondary));
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(218, 165, 32, 0.6);
+    }
+
+    .hero-text .btn:hover::before {
+        left: 100%;
+    }
+
+    /* Hero Image Styles */
+    .hero-image {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .image-placeholder {
+        position: relative;
+        width: 100%;
+        max-width: 500px;
+        height: 650px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        border: 3px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .image-placeholder:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        border-color: rgba(218, 165, 32, 0.5);
+    }
+
+    .image-placeholder img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .image-placeholder:hover img {
+        transform: scale(1.1);
+    }
+
+    .image-placeholder .fa-paw {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 2rem;
+        color: var(--secondary);
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        z-index: 3;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    .image-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        padding: 30px 25px 25px;
+        color: var(--white);
+        transform: translateY(0);
+        transition: transform 0.3s ease;
+    }
+
+    .image-placeholder:hover .image-overlay {
+        transform: translateY(-10px);
+    }
+
+    .overlay-content {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .overlay-content i {
+        font-size: 1.5rem;
+        color: var(--secondary);
+    }
+
+    .overlay-content span {
+        font-size: 1rem;
+        font-weight: 600;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Floating Animation */
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .hero-text h2 {
+            font-size: 2.8rem;
+        }
+        
+        .hero-content {
+            gap: 40px;
+        }
+        
+        .image-placeholder {
+            height: 350px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero {
+            padding: 100px 0 60px;
+            background-attachment: scroll;
+        }
+        
+        .hero-content {
+            grid-template-columns: 1fr;
+            gap: 40px;
+            text-align: center;
+        }
+        
+        .hero-text h2 {
+            font-size: 2.3rem;
+        }
+        
+        .hero-text p {
+            font-size: 1.1rem;
+        }
+        
+        .hero-stats {
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .stat .number {
+            font-size: 2rem;
+        }
+        
+        .image-placeholder {
+            height: 300px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .hero-text .btn {
+            padding: 14px 35px;
+            font-size: 1.1rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .hero {
+            padding: 80px 0 40px;
+        }
+        
+        .hero-text h2 {
+            font-size: 1.8rem;
+        }
+        
+        .hero-text p {
+            font-size: 1rem;
+        }
+        
+        .hero-stats {
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .stat .number {
+            font-size: 1.8rem;
+        }
+        
+        .image-placeholder {
+            height: 250px;
+        }
+        
+        .overlay-content {
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+    }
+
+    /* Loading state for image */
+    .image-placeholder.loading {
+        background: linear-gradient(90deg, #f0f0f000 25%, #e0e0e000 50%, #f0f0f000 75%);
+        background-size: 200% 100%;
+        animation: loading 1.5s infinite;
+    }
+
+    @keyframes loading {
+        0% {
+            background-position: 200% 0;
+        }
+        100% {
+            background-position: -200% 0;
+        }
+    }
+</style>
+
+<script>
+    // Image loading handler
+    document.addEventListener('DOMContentLoaded', function() {
+        const imagePlaceholder = document.querySelector('.image-placeholder');
+        const img = imagePlaceholder.querySelector('img');
+        
+        // Add loading class initially
+        imagePlaceholder.classList.add('loading');
+        
+        img.onload = function() {
+            // Remove loading class when image is loaded
+            imagePlaceholder.classList.remove('loading');
+        };
+        
+        // Fallback in case image fails to load
+        img.onerror = function() {
+            imagePlaceholder.classList.remove('loading');
+            // You could set a fallback image here if needed
+        };
+        
+        // Smooth scroll for CTA button
+        const ctaButton = document.querySelector('.hero-text .btn');
+        ctaButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+</script>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Your Sacred Divine Support is Urgently Needed</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-card">
+                    <i class="fas fa-cow"></i>
+                    <h3>158+ Sacred Cows</h3>
+                    <p>All rescued from divine streets, now under our divine care</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-home"></i>
+                    <h3>Permanent Sacred Shelter</h3>
+                    <p>Currently on leased land, we need 20 acres for permanent divine shelter</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-expand-arrows-alt"></i>
+                    <h3>500+ Future Capacity</h3>
+                    <p>To serve more sacred cows in need of care and protection</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crisis Section -->
+    <section class="crisis" id="crisis">
+        <div class="container">
+            <div class="section-title">
+                <h2>Current Crisis at Our Goshala</h2>
+                <p>Every hour of delay worsens their condition</p>
+            </div>
+            <div class="crisis-content">
+                <div class="crisis-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Cows Desperately Waiting</h3>
+                    <p>Across 3 locations in Telangana</p>
+                </div>
+                <div class="crisis-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>$47,000 Daily Funding Gap</h3>
+                    <p>For food, medicine, and care</p>
+                </div>
+                <div class="crisis-card">
+                    <i class="fas fa-first-aid"></i>
+                    <h3>25 Medical Emergencies</h3>
+                    <p>Requiring immediate attention</p>
+                </div>
+                <div class="crisis-card">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h3>Proper Shelters</h3>
+                    <p>Exposed to harsh weather conditions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Sacred Cows</h2>
+                <p>Meet the divine beings under our care and protection</p>
+            </div>
+            
+            <div class="gallery-container">
+                <div class="gallery-track">
+                    <div class="gallery-slide">
+                        <img src="./6.jpg" alt="Sacred Cow">
+                        <div class="slide-content">
+                            <h3>Gauri - Our First Rescue</h3>
+                            <p>Rescued from harsh conditions, now thriving in our care</p>
+                        </div>
+                    </div>
+                    <div class="gallery-slide">
+                        <img src="./3.jpg" alt="Sacred Cow">
+                        <div class="slide-content">
+                            <h3>Lakshmi - The Gentle One</h3>
+                            <p>Known for her calm nature and loving presence</p>
+                        </div>
+                    </div>
+                    <div class="gallery-slide">
+                        <img src="./7.jpg" alt="Sacred Cow">
+                        <div class="slide-content">
+                            <h3>Radha - Mother of Many</h3>
+                            <p>Has given birth to 5 calves at our shelter</p>
+                        </div>
+                    </div>
+                    <div class="gallery-slide">
+                        <img src="./8.jpg" alt="Sacred Cow">
+                        <div class="slide-content">
+                            <h3>Krishna - The Playful Spirit</h3>
+                            <p>Always brings joy to our volunteers and visitors</p>
+                        </div>
+                    </div>
+                    <div class="gallery-slide">
+                        <img src="./5.jpg" alt="Sacred Cow">
+                        <div class="slide-content">
+                            <h3>Saraswati - The Wise One</h3>
+                            <p>Our oldest resident, with a gentle and knowing presence</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="gallery-btn prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="gallery-btn next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="gallery-nav">
+                <div class="gallery-dot active" data-index="0"></div>
+                <div class="gallery-dot" data-index="1"></div>
+                <div class="gallery-dot" data-index="2"></div>
+                <div class="gallery-dot" data-index="3"></div>
+                <div class="gallery-dot" data-index="4"></div>
+            </div>
+        </div>
+    </section>
+
+   
+ <!-- Combined Donation & Impact Section -->
+<section class="donation-impact" id="donate">
+    <div class="container">
+        <div class="section-title">
+            <h2>Sacred Donation Portal</h2>
+            <p>"Transform Lives Through Your Sacred Contribution - See Your Impact Immediately"</p>
+        </div>
+        
+        <div class="donation-impact-content">
+            <!-- Impact Visualization Side -->
+            <div class="impact-visualization">
+                <h3>Your Donation Impact Calculator</h3>
+                <p class="impact-subtitle">See exactly what your contribution achieves for our sacred cows</p>
+                
+                <div class="impact-tiers">
+                    <div class="impact-tier" data-amount="500">
+                        <div class="tier-header">
+                            <h4>₹500</h4>
+                            <span class="tier-badge">Daily Survival</span>
+                        </div>
+                        <ul class="tier-benefits">
+                            <li><i class="fas fa-check-circle"></i> Hay & green fodder for 158+ cows</li>
+                            <li><i class="fas fa-check-circle"></i> Grains & nutritious ingredients</li>
+                            <li><i class="fas fa-check-circle"></i> Clean drinking water supply</li>
+                            <li><i class="fas fa-check-circle"></i> Basic veterinary check-ups</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="impact-tier" data-amount="15000">
+                        <div class="tier-header">
+                            <h4>₹15,000</h4>
+                            <span class="tier-badge">Monthly Care</span>
+                        </div>
+                        <ul class="tier-benefits">
+                            <li><i class="fas fa-check-circle"></i> Complete daily nutrition for all cows</li>
+                            <li><i class="fas fa-check-circle"></i> Regular medical check-ups & treatments</li>
+                            <li><i class="fas fa-check-circle"></i> Vaccinations & preventive care</li>
+                            <li><i class="fas fa-check-circle"></i> Shelter maintenance & improvements</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="impact-tier" data-amount="50000">
+                        <div class="tier-header">
+                            <h4>₹50,000</h4>
+                            <span class="tier-badge">Emergency Fund</span>
+                        </div>
+                        <ul class="tier-benefits">
+                            <li><i class="fas fa-check-circle"></i> Major surgery for critically ill cows</li>
+                            <li><i class="fas fa-check-circle"></i> ICU care & 24/7 monitoring</li>
+                            <li><i class="fas fa-check-circle"></i> Specialist medicine & treatments</li>
+                            <li><i class="fas fa-check-circle"></i> One month recovery support</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="impact-tier featured" data-amount="200000">
+                        <div class="tier-header">
+                            <h4>₹200,000</h4>
+                            <span class="tier-badge">Shelter Building</span>
+                        </div>
+                        <ul class="tier-benefits">
+                            <li><i class="fas fa-check-circle"></i> Weather-proof shelter for 30 cows</li>
+                            <li><i class="fas fa-check-circle"></i> Proper ventilation system installation</li>
+                            <li><i class="fas fa-check-circle"></i> Clean water facility setup</li>
+                            <li><i class="fas fa-check-circle"></i> Long-term protection & security</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Donation Methods Side -->
+            <div class="donation-methods">    
+                <div class="payment-options">
+                    <h3>Choose Payment Method</h3>
+                    
+                    <div class="payment-method active" id="upiMethod">
+                        <div class="method-header">
+                            <i class="fas fa-qrcode"></i>
+                            <h4>UPI QR Code Payment</h4>
+                            <span class="method-badge">Recommended</span>
+                        </div>
+                        <div class="method-content">
+                            <p>Scan the QR code with any UPI app for instant donation</p>
+                            <div class="qr-code">
+                                <img src="./UPI.jpg" alt="QR Code for UPI Payment">
+                                <div class="qr-info">
+                                    <p><strong>Account Name:</strong> Sri Gokulam Goshala Trust</p>
+                                    <p><strong>Bank:</strong> State Bank of India</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-method" id="bankMethod">
+                        <div class="method-header">
+                            <i class="fas fa-university"></i>
+                            <h4>Direct Bank Transfer</h4>
+                        </div>
+                        <div class="method-content">
+                            <div class="bank-details-table">
+                                <div class="bank-row">
+                                    <span class="bank-label">Bank:</span>
+                                    <span class="bank-value">State Bank of India</span>
+                                </div>
+                                <div class="bank-row">
+                                    <span class="bank-label">Branch:</span>
+                                    <span class="bank-value">Bhagathnagar - 25051</span>
+                                </div>
+                                <div class="bank-row">
+                                    <span class="bank-label">Account Name:</span>
+                                    <span class="bank-value">SRI GOKULAM GOSHALA TRUST</span>
+                                </div>
+                                <div class="bank-row">
+                                    <span class="bank-label">Account No:</span>
+                                    <span class="bank-value">44586603356</span>
+                                </div>
+                                <div class="bank-row">
+                                    <span class="bank-label">IFSC Code:</span>
+                                    <span class="bank-value">SBIN002051</span>
+                                </div>
+                                <div class="bank-row">
+                                    <span class="bank-label">Location:</span>
+                                    <span class="bank-value">Bhagathnagar, Karimnagar - 959001</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="support-contact">
+                    <h4>Need Help With Donation?</h4>
+                    <div class="action-buttons">
+                        <a href="https://wa.me/919121212234" class="btn whatsapp-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> WhatsApp Support
+                        </a>
+                        <a href="tel:+919121212234" class="btn call-btn">
+                            <i class="fas fa-phone"></i> Call for Assistance
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Combined Donation & Impact Section Styles */
+    .donation-impact {
+        background: linear-gradient(135deg, var(--primary), var(--dark));
+        color: var(--white);
+        padding: 80px 0;
+    }
+    
+    .donation-impact-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: start;
+    }
+    
+    /* Impact Visualization Styles */
+    .impact-visualization {
+        background: rgba(255, 255, 255, 0.95);
+        color: var(--text);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .impact-visualization h3 {
+        color: var(--primary);
+        margin-bottom: 10px;
+        font-size: 1.8rem;
+    }
+    
+    .impact-subtitle {
+        color: var(--dark);
+        margin-bottom: 30px;
+        font-size: 1.1rem;
+    }
+    
+    .impact-tiers {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+    
+    .impact-tier {
+        background: var(--white);
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 20px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    
+    .impact-tier:hover {
+        border-color: var(--secondary);
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(218, 165, 32, 0.2);
+    }
+    
+    .impact-tier.featured {
+        border-color: var(--secondary);
+        background: linear-gradient(135deg, #fff8dc, #fff0c4);
+        position: relative;
+    }
+    
+    .impact-tier.featured::before {
+        content: 'Most Impactful';
+        position: absolute;
+        top: -10px;
+        right: 20px;
+        background: var(--secondary);
+        color: var(--dark);
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+    
+    .tier-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+    
+    .tier-header h4 {
+        color: var(--primary);
+        font-size: 1.5rem;
+        margin: 0;
+    }
+    
+    .tier-badge {
+        background: var(--accent);
+        color: var(--white);
+        padding: 4px 12px;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+    
+    .tier-benefits {
+        list-style: none;
+        margin-bottom: 20px;
+    }
+    
+    .tier-benefits li {
+        margin-bottom: 8px;
+        padding-left: 0;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .tier-benefits i {
+        color: var(--accent);
+        margin-top: 3px;
+        flex-shrink: 0;
+    }
+    
+    .tier-select-btn {
+        width: 100%;
+        background: var(--primary);
+        color: var(--white);
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .tier-select-btn:hover {
+        background: var(--secondary);
+        color: var(--dark);
+        transform: translateY(-2px);
+    }
+    
+    .tier-select-btn.featured {
+        background: var(--secondary);
+        color: var(--dark);
+        font-weight: 700;
+    }
+    
+    .tier-select-btn.featured:hover {
+        background: #ffd700;
+        transform: translateY(-2px);
+    }
+    
+    .custom-amount {
+        background: var(--light);
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+    }
+    
+    .custom-amount h4 {
+        color: var(--primary);
+        margin-bottom: 15px;
+    }
+    
+    .amount-input-group {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .currency-symbol {
+        background: var(--primary);
+        color: var(--white);
+        padding: 12px 15px;
+        border-radius: 8px 0 0 8px;
+        font-weight: 600;
+    }
+    
+    #customAmount {
+        flex: 1;
+        padding: 12px;
+        border: 2px solid #e0e0e0;
+        border-radius: 0;
+        font-size: 1rem;
+        text-align: center;
+    }
+    
+    .custom-donate-btn {
+        background: var(--accent);
+        color: var(--white);
+        border: none;
+        padding: 12px 20px;
+        border-radius: 0 8px 8px 0;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .custom-donate-btn:hover {
+        background: #1a7a1a;
+    }
+    
+    /* Donation Methods Styles */
+    .donation-methods {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .selected-impact-display {
+        background: rgba(255, 255, 255, 0.95);
+        color: var(--text);
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .selected-impact-display h3 {
+        color: var(--primary);
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    
+    .impact-preview {
+        background: var(--light);
+        border-radius: 10px;
+        padding: 30px;
+        text-align: center;
+        min-height: 200px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .impact-placeholder i {
+        font-size: 3rem;
+        color: var(--secondary);
+        margin-bottom: 15px;
+    }
+    
+    .impact-details h4 {
+        color: var(--primary);
+        margin-bottom: 10px;
+        font-size: 1.4rem;
+    }
+    
+    .impact-stats {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 20px;
+    }
+    
+    .stat {
+        text-align: center;
+    }
+    
+    .stat span {
+        display: block;
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--primary);
+    }
+    
+    .stat small {
+        color: var(--dark);
+        font-size: 0.9rem;
+    }
+    
+    .payment-options {
+        background: rgba(255, 255, 255, 0.95);
+        color: var(--text);
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .payment-options h3 {
+        color: var(--primary);
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    
+    .payment-method {
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+    
+    .payment-method.active {
+        border-color: var(--secondary);
+    }
+    
+    .method-header {
+        background: var(--light);
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        cursor: pointer;
+    }
+    
+    .method-header i {
+        font-size: 1.5rem;
+        color: var(--primary);
+        width: 30px;
+    }
+    
+    .method-header h4 {
+        margin: 0;
+        flex: 1;
+        color: var(--primary);
+    }
+    
+    .method-badge {
+        background: var(--secondary);
+        color: var(--dark);
+        padding: 4px 12px;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+    
+    .method-content {
+        padding: 20px;
+    }
+    
+    .qr-code {
+        text-align: center;
+    }
+    
+    .qr-code img {
+        max-width: 200px;
+        height: auto;
+        margin-bottom: 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+    }
+    
+    .bank-details-table {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .bank-row {
+        display: flex;
+        justify-content: space-between;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .bank-label {
+        font-weight: 600;
+        color: var(--dark);
+    }
+    
+    .bank-value {
+        color: var(--primary);
+        font-weight: 500;
+    }
+    
+    .support-contact {
+        background: rgba(255, 255, 255, 0.95);
+        color: var(--text);
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        text-align: center;
+    }
+    
+    .support-contact h4 {
+        color: var(--primary);
+        margin-bottom: 15px;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+    }
+    
+    .whatsapp-btn {
+        background: #25D366;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .whatsapp-btn:hover {
+        background: #128C7E;
+        transform: translateY(-2px);
+    }
+    
+    .call-btn {
+        background: var(--primary);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .call-btn:hover {
+        background: #6B3410;
+        transform: translateY(-2px);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .donation-impact-content {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        
+        .impact-tiers {
+            gap: 15px;
+        }
+        
+        .amount-input-group {
+            flex-direction: column;
+        }
+        
+        .currency-symbol {
+            border-radius: 8px 8px 0 0;
+        }
+        
+        #customAmount {
+            border-radius: 0;
+        }
+        
+        .custom-donate-btn {
+            border-radius: 0 0 8px 8px;
+        }
+        
+        .action-buttons {
+            flex-direction: column;
+        }
+        
+        .impact-stats {
+            flex-direction: column;
+            gap: 15px;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Impact tier selection
+        const tierButtons = document.querySelectorAll('.tier-select-btn');
+        const customDonateBtn = document.querySelector('.custom-donate-btn');
+        const customAmountInput = document.getElementById('customAmount');
+        const impactPlaceholder = document.querySelector('.impact-placeholder');
+        const impactDetails = document.querySelector('.impact-details');
+        const selectedTierTitle = document.getElementById('selectedTierTitle');
+        const selectedTierDescription = document.getElementById('selectedTierDescription');
+        const cowsHelped = document.getElementById('cowsHelped');
+        const duration = document.getElementById('duration');
+        
+        // Impact data for each tier
+        const impactData = {
+            '500': {
+                title: 'Daily Survival',
+                description: 'Your donation provides essential daily care and nourishment for all our sacred cows',
+                cows: '158+',
+                duration: '1 Full Day'
+            },
+            '15000': {
+                title: 'Monthly Care',
+                description: 'Your contribution ensures complete healthcare and maintenance for one month',
+                cows: '158+',
+                duration: '30 Days'
+            },
+            '50000': {
+                title: 'Emergency Fund',
+                description: 'Your generous donation saves lives through critical medical interventions',
+                cows: '5-10',
+                duration: 'Emergency Care'
+            },
+            '200000': {
+                title: 'Shelter Building',
+                description: 'Your transformative gift creates permanent sanctuary for 30 sacred cows',
+                cows: '30',
+                duration: 'Lifetime'
+            }
+        };
+        
+        // Tier selection handler
+        tierButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const amount = this.getAttribute('data-amount');
+                selectTier(amount);
+            });
+        });
+        
+        // Custom amount handler
+        customDonateBtn.addEventListener('click', function() {
+            const amount = customAmountInput.value;
+            if (amount && amount > 0) {
+                selectCustomTier(amount);
+            } else {
+                alert('Please enter a valid donation amount');
+            }
+        });
+        
+        // Payment method selection
+        const paymentMethods = document.querySelectorAll('.payment-method');
+        paymentMethods.forEach(method => {
+            method.addEventListener('click', function() {
+                paymentMethods.forEach(m => m.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        function selectTier(amount) {
+            const data = impactData[amount];
+            if (data) {
+                // Update impact display
+                impactPlaceholder.style.display = 'none';
+                impactDetails.style.display = 'block';
+                
+                selectedTierTitle.textContent = data.title;
+                selectedTierDescription.textContent = data.description;
+                cowsHelped.textContent = data.cows;
+                duration.textContent = data.duration;
+                
+                // Highlight selected tier
+                tierButtons.forEach(btn => {
+                    btn.textContent = btn.getAttribute('data-amount') === amount ? 
+                        '✓ Selected' : 'Select This Impact';
+                    btn.classList.remove('selected');
+                });
+                
+                const selectedBtn = document.querySelector(`[data-amount="${amount}"]`);
+                selectedBtn.textContent = '✓ Selected';
+                selectedBtn.classList.add('selected');
+                
+                // Scroll to payment methods
+                document.querySelector('.payment-options').scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'start' 
+                });
+            }
+        }
+        
+        function selectCustomTier(amount) {
+            // Update impact display for custom amount
+            impactPlaceholder.style.display = 'none';
+            impactDetails.style.display = 'block';
+            
+            selectedTierTitle.textContent = 'Custom Donation';
+            selectedTierDescription.textContent = `Your generous contribution of $${amount} will make a significant difference in the lives of our sacred cows`;
+            cowsHelped.textContent = 'Varies';
+            duration.textContent = 'Flexible Impact';
+            
+            // Reset tier buttons
+            tierButtons.forEach(btn => {
+                btn.textContent = 'Select This Impact';
+                btn.classList.remove('selected');
+            });
+            
+            // Scroll to payment methods
+            document.querySelector('.payment-options').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'start' 
+            });
+        }
+    });
+</script>
+
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with Sri Gokulam Goshala Trust</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Location</h3>
+                            <p>Bhagathnagar, Karimnagar - 959001</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+91 9121212234</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h3>WhatsApp</h3>
+                            <p>+91 9121212234</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>info@gokulamgoshala.org</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Send us a Message</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Sri Gokulam Goshala Trust</h3>
+                    <p>Dedicated to the protection and care of sacred cows, providing them with shelter, food, and medical attention.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="#crisis">Current Crisis</a></li>
+                        <li><a href="#impact">Donation Impact</a></li>
+                        <li><a href="#donate">Donate Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Bhagathnagar, Karimnagar</li>
+                        <li><i class="fas fa-phone"></i> +91 9121212234</li>
+                        <li><i class="fab fa-whatsapp"></i> +91 9121212234</li>
+                        <li><i class="fas fa-envelope"></i> info@gokulamgoshala.org</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Sri Gokulam Goshala Trust. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const navMenu = document.querySelector('nav ul');
+            
+            // Toggle mobile menu
+            mobileMenu.addEventListener('click', function() {
+                navMenu.classList.toggle('show');
+            });
+            
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                        navMenu.classList.remove('show');
+                    }
+                });
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    
+                    // Check if it's an internal anchor link (not external page)
+                    if (href.startsWith('#') && href.length > 1) {
+                        e.preventDefault();
+                        const targetId = href.substring(1);
+                        const targetElement = document.getElementById(targetId);
+                        
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                            
+                            // Update URL hash without page jump
+                            history.pushState(null, null, href);
+                        }
+                    }
+                    // External links (like aboutus.html) will work normally
+                });
+            });
+            
+            // Close mobile menu on window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    navMenu.classList.remove('show');
+                }
+            });
+        });
+
+        // Gallery functionality
+        const galleryTrack = document.querySelector('.gallery-track');
+        const gallerySlides = document.querySelectorAll('.gallery-slide');
+        const galleryDots = document.querySelectorAll('.gallery-dot');
+        const thumbnails = document.querySelectorAll('.thumbnail');
+        const prevBtn = document.querySelector('.gallery-btn.prev');
+        const nextBtn = document.querySelector('.gallery-btn.next');
+        
+        let currentIndex = 0;
+        const totalSlides = gallerySlides.length;
+        
+        // Function to update gallery position
+        function updateGallery() {
+            galleryTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+            
+            // Update active dot
+            galleryDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentIndex);
+            });
+            
+            // Update active thumbnail
+            thumbnails.forEach((thumb, index) => {
+                thumb.classList.toggle('active', index === currentIndex);
+            });
+        }
+        
+        // Next slide
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateGallery();
+        }
+        
+        // Previous slide
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            updateGallery();
+        }
+        
+        // Event listeners
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+        
+        // Dot navigation
+        galleryDots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                currentIndex = parseInt(this.getAttribute('data-index'));
+                updateGallery();
+            });
+        });
+        
+        // Thumbnail navigation
+        thumbnails.forEach(thumb => {
+            thumb.addEventListener('click', function() {
+                currentIndex = parseInt(this.getAttribute('data-index'));
+                updateGallery();
+            });
+        });
+        
+        // Auto slide every 5 seconds
+        let slideInterval = setInterval(nextSlide, 5000);
+        
+        // Pause auto-slide on hover
+        const galleryContainer = document.querySelector('.gallery-container');
+        galleryContainer.addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+        });
+        
+        galleryContainer.addEventListener('mouseleave', () => {
+            slideInterval = setInterval(nextSlide, 5000);
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

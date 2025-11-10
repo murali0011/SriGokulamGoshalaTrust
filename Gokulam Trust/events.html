@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events & Festivals - Sri Gokulam Goshala Trust</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8B4513;
+            --secondary: #DAA520;
+            --accent: #228B22;
+            --light: #FFF8DC;
+            --dark: #2F4F4F;
+            --text: #333333;
+            --white: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 5px;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        nav a:not(.nav-donate-btn):hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        nav a:not(.nav-donate-btn)::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:not(.nav-donate-btn):hover::after {
+            width: 80%;
+        }
+
+        /* Donate Button Styles */
+        .nav-donate-btn {
+            background: linear-gradient(135deg, var(--secondary), #ffd700);
+            color: var(--dark) !important;
+            padding: 10px 20px !important;
+            border-radius: 25px;
+            font-weight: 700;
+            margin-left: 15px;
+            box-shadow: 0 4px 15px rgba(218, 165, 32, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-donate-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-donate-btn:hover {
+            background: linear-gradient(135deg, #ffd700, var(--secondary));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(218, 165, 32, 0.4);
+            color: var(--dark) !important;
+            text-decoration: none;
+        }
+
+        .nav-donate-btn:hover::before {
+            left: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--white);
+        }
+
+        /* Active state for current page */
+        nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        nav a.active::after {
+            width: 80%;
+        }
+
+        /* Hero Section */
+        .events-hero {
+            background: linear-gradient(rgba(139, 69, 19, 0.8), rgba(139, 69, 19, 0.8)), url('https://images.unsplash.com/photo-1566796231087-8d6a6c4eafdc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .events-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .events-hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        /* Impact Section */
+        .impact-section {
+            background-color: var(--white);
+        }
+
+        .impact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .impact-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .impact-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .impact-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .impact-card h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .impact-card p {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* Festivals Section */
+        .festivals-section {
+            background-color: var(--light);
+        }
+
+        .festivals-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .festival-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .festival-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .festival-header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: var(--white);
+            padding: 25px;
+            text-align: center;
+        }
+
+        .festival-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .festival-header .date {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .festival-body {
+            padding: 25px;
+        }
+
+        .festival-body p {
+            margin-bottom: 20px;
+        }
+
+        .festival-activities {
+            background-color: rgba(139, 69, 19, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .festival-activities h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .festival-activities ul {
+            list-style: none;
+        }
+
+        .festival-activities li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .festival-activities li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Programs Section */
+        .programs-section {
+            background-color: var(--white);
+        }
+
+        .programs-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .program-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .program-card h3 {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .program-card p {
+            margin-bottom: 20px;
+        }
+
+        .program-details {
+            background-color: rgba(139, 69, 19, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .program-details h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .program-details ul {
+            list-style: none;
+        }
+
+        .program-details li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .program-details li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            background-color: var(--light);
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            height: 250px;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Join Section */
+        .join-section {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: var(--white);
+        }
+
+        .join-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            align-items: center;
+        }
+
+        .join-text {
+            font-size: 1.1rem;
+        }
+
+        .join-text p {
+            margin-bottom: 20px;
+        }
+
+        .event-info {
+            background-color: var(--white);
+            color: var(--text);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .event-info h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .event-info ul {
+            list-style: none;
+        }
+
+        .event-info li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .event-info li i {
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            width: 20px;
+        }
+
+        .schedule {
+            margin-top: 25px;
+        }
+
+        .schedule h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .schedule ul {
+            list-style: none;
+        }
+
+        .schedule li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .schedule li i {
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            width: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: var(--light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+                display: none;
+                width: 100%;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .nav-donate-btn {
+                margin-left: 0;
+                margin-top: 10px;
+                width: 80%;
+                text-align: center;
+            }
+
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                right: 20px;
+                top: 20px;
+            }
+
+            .logo {
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .events-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .events-hero p {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .festivals-container,
+            .programs-container {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-container {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .events-hero {
+                padding: 80px 0;
+            }
+
+            .events-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .impact-card,
+            .festival-card,
+            .program-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">
+                <img src="./logo.png" alt="Sri Gokulam Goshala Trust Logo" class="logo-img">
+                <h1>Sri Gokulam Goshala Trust</h1>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="aboutus.html">About</a></li>
+                    <li><a href="products.html" class="active">Products</a></li>
+                    <li><a href="index.html#gallery">Gallery</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                    <li><a href="index.html#donate" class="nav-donate-btn">Donate Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<style>
+    /* Header Styles */
+    header {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: var(--white);
+        padding: 15px 0;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex-shrink: 0;
+    }
+
+    .logo-img {
+        width: 50px;
+        height: 50px;
+        object-fit: contain;
+        border-radius: 8px;
+        background: var(--white);
+        padding: 5px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease;
+    }
+
+    .logo-img:hover {
+        transform: scale(1.05);
+    }
+
+    .logo h1 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        white-space: nowrap;
+        margin: 0;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+        gap: 20px;
+        align-items: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav a {
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        padding: 8px 12px;
+        border-radius: 5px;
+        position: relative;
+        white-space: nowrap;
+        font-size: 0.95rem;
+    }
+
+    nav a:not(.nav-donate-btn):hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    nav a:not(.nav-donate-btn)::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background-color: var(--secondary);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+    }
+
+    nav a:not(.nav-donate-btn):hover::after {
+        width: 80%;
+    }
+
+    /* Active state styling */
+    nav a.active {
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    nav a.active::after {
+        width: 80%;
+    }
+
+    /* Donate Button Styles */
+    .nav-donate-btn {
+        background: linear-gradient(135deg, var(--secondary), #ffd700);
+        color: var(--dark) !important;
+        padding: 10px 20px !important;
+        border-radius: 25px;
+        font-weight: 700;
+        margin-left: 15px;
+        box-shadow: 0 4px 15px rgba(218, 165, 32, 0.3);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .nav-donate-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .nav-donate-btn:hover {
+        background: linear-gradient(135deg, #ffd700, var(--secondary));
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(218, 165, 32, 0.4);
+        color: var(--dark) !important;
+        text-decoration: none;
+    }
+
+    .nav-donate-btn:hover::before {
+        left: 100%;
+    }
+
+    .mobile-menu {
+        display: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--white);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 1024px) {
+        .logo h1 {
+            font-size: 1.4rem;
+        }
+        
+        nav a {
+            font-size: 0.9rem;
+            padding: 6px 10px;
+        }
+        
+        .nav-donate-btn {
+            padding: 8px 16px !important;
+            font-size: 0.9rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .header-content {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 100%;
+            justify-content: flex-start;
+            text-align: left;
+            padding-left: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.3rem;
+        }
+
+        nav ul {
+            flex-direction: column;
+            gap: 10px;
+            text-align: center;
+            display: none;
+            width: 100%;
+        }
+
+        nav ul.show {
+            display: flex;
+        }
+
+        .nav-donate-btn {
+            margin-left: 0;
+            margin-top: 10px;
+            width: 80%;
+            text-align: center;
+        }
+
+        .mobile-menu {
+            display: block;
+            position: absolute;
+            right: 20px;
+            top: 20px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        header {
+            padding: 12px 0;
+        }
+        
+        .logo {
+            gap: 10px;
+        }
+        
+        .logo-img {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .logo h1 {
+            font-size: 1.1rem;
+        }
+        
+        nav a {
+            padding: 10px 15px;
+            width: 100%;
+            text-align: center;
+        }
+    }
+
+    /* Fallback if logo image doesn't load */
+    .logo-img.fallback::before {
+        content: "🐄";
+        font-size: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
+</style>
+
+<script>
+    // Mobile menu functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navMenu = document.querySelector('nav ul');
+        
+        // Toggle mobile menu
+        mobileMenu.addEventListener('click', function() {
+            navMenu.classList.toggle('show');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    navMenu.classList.remove('show');
+                }
+            });
+        });
+        
+        // Close mobile menu on window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                navMenu.classList.remove('show');
+            }
+        });
+        
+        // Set active state for current page dynamically
+        function setActiveNavLink() {
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('nav a');
+            
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                
+                // Remove active class from all links first
+                link.classList.remove('active');
+                
+                // Set active class based on current page
+                if (currentPage === 'aboutus.html' && href === 'aboutus.html') {
+                    link.classList.add('active');
+                } else if (currentPage === 'products.html' && href === 'products.html') {
+                    link.classList.add('active');
+                } else if ((currentPage === 'index.html' || currentPage === '') && href === 'index.html') {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        // Initialize active state
+        setActiveNavLink();
+    });
+
+    // Handle logo image loading error
+    const logoImg = document.querySelector('.logo-img');
+    if (logoImg) {
+        logoImg.addEventListener('error', function() {
+            this.classList.add('fallback');
+            this.style.background = 'transparent';
+            this.style.boxShadow = 'none';
+            this.style.fontSize = '2rem';
+            this.style.display = 'flex';
+            this.style.alignItems = 'center';
+            this.style.justifyContent = 'center';
+            this.textContent = '🐄';
+            this.alt = 'Cow Emoji Logo';
+        });
+        
+        // Check if image loaded successfully
+        logoImg.addEventListener('load', function() {
+            this.classList.remove('fallback');
+        });
+    }
+</script>
+
+    <!-- Hero Section -->
+    <section class="events-hero">
+        <div class="container">
+            <h1>Divine Events & Sacred Festivals</h1>
+            <p>Join us in celebrating the sacred bond between humanity and our divine mother cows through spiritual festivals, community gatherings, and devotional ceremonies that connect hearts and souls.</p>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Celebration Impact</h2>
+                <p>Bringing communities together through divine festivals and sacred ceremonies</p>
+            </div>
+            <div class="impact-content">
+                <div class="impact-card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>25+</h3>
+                    <p>Annual Festivals</p>
+                </div>
+                <div class="impact-card">
+                    <i class="fas fa-users"></i>
+                    <h3>5,000+</h3>
+                    <p>Devotees Participated</p>
+                </div>
+                <div class="impact-card">
+                    <i class="fas fa-hands-helping"></i>
+                    <h3>50+</h3>
+                    <p>Community Programs</p>
+                </div>
+                <div class="impact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>3</h3>
+                    <p>Festival Locations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Festivals Section -->
+    <section class="festivals-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sacred Festivals We Celebrate</h2>
+                <p>Experience the divine joy of traditional cow worship festivals and spiritual celebrations</p>
+            </div>
+            <div class="festivals-container">
+                <!-- Gopashtami -->
+                <div class="festival-card">
+                    <div class="festival-header">
+                        <h3>Gopashtami</h3>
+                        <div class="date">Kartik Shukla Ashtami</div>
+                    </div>
+                    <div class="festival-body">
+                        <p>The most auspicious day for cow worship, celebrating Lord Krishna's divine connection with cows. Our sacred mothers are worshipped with special rituals and offerings.</p>
+                        <div class="festival-activities">
+                            <h4>Activities:</h4>
+                            <ul>
+                                <li>Special cow worship rituals</li>
+                                <li>Traditional decorations</li>
+                                <li>Devotional singing and prayers</li>
+                                <li>Special feeding for all cows</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Makar Sankranti -->
+                <div class="festival-card">
+                    <div class="festival-header">
+                        <h3>Makar Sankranti</h3>
+                        <div class="date">January 14th Annual</div>
+                    </div>
+                    <div class="festival-body">
+                        <p>Harvest festival honoring cows and bulls for their contribution to agriculture. Cows are painted with vibrant colors and adorned with traditional ornaments.</p>
+                        <div class="festival-activities">
+                            <h4>Activities:</h4>
+                            <ul>
+                                <li>Colorful cow decorations</li>
+                                <li>Traditional harvest rituals</li>
+                                <li>Community feast</li>
+                                <li>Kite flying celebration</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Janmashtami -->
+                <div class="festival-card">
+                    <div class="festival-header">
+                        <h3>Janmashtami</h3>
+                        <div class="date">Krishna Janma Celebration</div>
+                    </div>
+                    <div class="festival-body">
+                        <p>Celebrating Lord Krishna's birth with midnight prayers and cow blessings. The entire goshala is illuminated with diyas and decorated with flowers.</p>
+                        <div class="festival-activities">
+                            <h4>Activities:</h4>
+                            <ul>
+                                <li>Midnight prayers and kirtans</li>
+                                <li>Dahi Handi celebration</li>
+                                <li>Special cow blessings</li>
+                                <li>Traditional dance performances</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Holi -->
+                <div class="festival-card">
+                    <div class="festival-header">
+                        <h3>Holi Celebration</h3>
+                        <div class="date">Festival of Colors</div>
+                    </div>
+                    <div class="festival-body">
+                        <p>Celebrating the divine play of colors with our sacred mothers. Natural organic colors are gently applied to cows as part of the festivities.</p>
+                        <div class="festival-activities">
+                            <h4>Activities:</h4>
+                            <ul>
+                                <li>Natural color celebration</li>
+                                <li>Traditional music and dance</li>
+                                <li>Community feast</li>
+                                <li>Cow blessing ceremony</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Akshaya Tritiya -->
+                <div class="festival-card">
+                    <div class="festival-header">
+                        <h3>Akshaya Tritiya</h3>
+                        <div class="date">Auspicious Beginning</div>
+                    </div>
+                    <div class="festival-body">
+                        <p>The golden day for new beginnings and prosperity. Cows are worshipped for bringing abundance and good fortune to all devotees.</p>
+                        <div class="festival-activities">
+                            <h4>Activities:</h4>
+                            <ul>
+                                <li>Golden decorations</li>
+                                <li>Prosperity prayers</li>
+                                <li>Special feeding</li>
+                                <li>Community blessings</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartik Purnima -->
+                <div class="festival-card">
+                    <div class="festival-header">
+                        <h3>Kartik Purnima</h3>
+                        <div class="date">Full Moon Blessings</div>
+                    </div>
+                    <div class="festival-body">
+                        <p>Sacred full moon night dedicated to spiritual purification and cow blessings. Evening prayers under moonlight with special ceremonies.</p>
+                        <div class="festival-activities">
+                            <h4>Activities:</h4>
+                            <ul>
+                                <li>Moonlight prayers</li>
+                                <li>Oil lamp ceremony</li>
+                                <li>Special night feeding</li>
+                                <li>Meditation sessions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Regular Community Programs</h2>
+                <p>Ongoing activities that bring our community together in service and devotion</p>
+            </div>
+            <div class="programs-container">
+                <!-- Daily Aarti -->
+                <div class="program-card">
+                    <h3>Daily Aarti & Prayers</h3>
+                    <p>Join us every morning and evening for beautiful cow aarti ceremonies. Experience the divine energy as we offer prayers, light incense, and sing devotional songs. Open to all devotees and families.</p>
+                    <div class="program-details">
+                        <h4>Program Details:</h4>
+                        <ul>
+                            <li><strong>Schedule:</strong> Daily Morning 6:30 AM & Evening 6:00 PM</li>
+                            <li><strong>Duration:</strong> 30 minutes each session</li>
+                            <li><strong>Location:</strong> All three goshala centers</li>
+                            <li><strong>Participation:</strong> Open to all, no registration required</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Educational Sessions -->
+                <div class="program-card">
+                    <h3>Educational Awareness Sessions</h3>
+                    <p>Weekly educational sessions about cow protection, sustainable agriculture, and spiritual significance of gau seva. Perfect for schools, colleges, and community groups.</p>
+                    <div class="program-details">
+                        <h4>Program Details:</h4>
+                        <ul>
+                            <li><strong>Schedule:</strong> Every Saturday 10:00 AM - 12:00 PM</li>
+                            <li><strong>Age Group:</strong> All ages welcome (special programs for children)</li>
+                            <li><strong>Registration:</strong> Call us to book group sessions</li>
+                            <li><strong>Features:</strong> Interactive sessions with practical demonstrations</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Volunteer Days -->
+                <div class="program-card">
+                    <h3>Volunteer Service Days</h3>
+                    <p>Monthly volunteer opportunities to serve our divine mother cows. Participate in feeding, cleaning, and caring activities while learning about cow protection.</p>
+                    <div class="program-details">
+                        <h4>Program Details:</h4>
+                        <ul>
+                            <li><strong>Schedule:</strong> First Sunday of every month</li>
+                            <li><strong>Time:</strong> 8:00 AM - 12:00 PM</li>
+                            <li><strong>Activities:</strong> Feeding, cleaning, grooming, and healthcare</li>
+                            <li><strong>Registration:</strong> Required for planning purposes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Festival Gallery</h2>
+                <p>Glimpses from our beautiful celebrations and community gatherings</p>
+            </div>
+            <div class="gallery-container">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1566796231087-8d6a6c4eafdc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Festival Celebration">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1603575448878-8682c63d557b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Cow Worship">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1543944167-56f7f16a7b8a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Community Gathering">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1596733430284-f7437764b1a9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Traditional Rituals">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Devotional Singing">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Festival Decorations">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Section -->
+    <section class="join-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Join Our Sacred Celebrations</h2>
+                <p>Experience the divine joy of traditional festivals and connect with like-minded souls</p>
+            </div>
+            <div class="join-content">
+                <div class="join-text">
+                    <p>Every festival is an opportunity for spiritual growth and community bonding. Participate in the sacred mission of cow protection while experiencing the rich cultural heritage of India.</p>
+                    <p>Whether you join us for daily prayers, educational sessions, or grand festivals, you'll be part of a community dedicated to serving Gau Mata and preserving our spiritual traditions.</p>
+                    <a href="index.html#contact" class="btn">Contact Us to Participate</a>
+                </div>
+                <div class="event-info">
+                    <h3>Event Information</h3>
+                    <ul>
+                        <li><i class="fas fa-id-card"></i> <strong>Registration No:</strong> RGG1 NO 02/IV/2023</li>
+                        <li><i class="fab fa-whatsapp"></i> <strong>WhatsApp Updates:</strong> +91 812122224</li>
+                        <li><i class="fas fa-envelope"></i> <strong>Email:</strong> srigokulamgoshala@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> <strong>Address:</strong> 21-12//J, SAI NAGAR COLONY, KARIMNAGAR, Telangana</li>
+                    </ul>
+                    
+                    <div class="schedule">
+                        <h4>Regular Schedule</h4>
+                        <ul>
+                            <li><i class="fas fa-bell"></i> <strong>Daily Aarti:</strong> 6:30 AM & 6:00 PM</li>
+                            <li><i class="fas fa-graduation-cap"></i> <strong>Educational Sessions:</strong> Every Saturday, 10:00 AM</li>
+                            <li><i class="fas fa-hands-helping"></i> <strong>Volunteer Days:</strong> First Sunday of every month</li>
+                            <li><i class="fas fa-calendar-check"></i> <strong>Special Festivals:</strong> As per Hindu calendar</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Sri Gokulam Goshala Trust</h3>
+                    <p>Dedicated to the protection and care of sacred cows, providing them with shelter, food, and medical attention through divine festivals and community programs.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="events.html">Events & Festivals</a></li>
+                        <li><a href="index.html#gallery">Cow Gallery</a></li>
+                        <li><a href="index.html#donate">Donate Now</a></li>
+                        <li><a href="index.html#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Bhagathnagar, Karimnagar</li>
+                        <li><i class="fas fa-phone"></i> +91 9121212234</li>
+                        <li><i class="fab fa-whatsapp"></i> +91 9121212234</li>
+                        <li><i class="fas fa-envelope"></i> info@gokulamgoshala.org</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Sri Gokulam Goshala Trust. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const navMenu = document.querySelector('nav ul');
+            
+            // Toggle mobile menu
+            mobileMenu.addEventListener('click', function() {
+                navMenu.classList.toggle('show');
+            });
+            
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                        navMenu.classList.remove('show');
+                    }
+                });
+            });
+            
+            // Close mobile menu on window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    navMenu.classList.remove('show');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
